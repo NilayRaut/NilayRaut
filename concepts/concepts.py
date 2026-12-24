@@ -213,6 +213,35 @@ def parchment(p, seed):
     for _ in range(170): p.dot(rnd.randrange(W), rnd.randrange(H), "#cfb27a")
 
 
+def flipped(t, axis):
+    out = Pic(999, 999)
+    out.update({(2 * axis - x, y): c for (x, y), c in t.items()})
+    return out
+
+
+def doodle_knight(p, x, y, flip=False):
+    t = Pic(999, 999); o = Off(t, 60, 40)
+    st, lt, dk = "#8e97a4", "#dfe4e8", "#565f70"
+    o.poly([(2, 10), (12, 10), (13, 22), (1, 22)], RED); o.rect(6, 10, 2, 12, GOLD)
+    o.poly([(1, 22), (6, 22), (3, 32), (-1, 32)], st); o.poly([(8, 22), (13, 22), (15, 32), (11, 32)], lt)
+    o.rect(-1, 32, 6, 2, dk); o.rect(11, 32, 6, 2, dk)
+    o.disc(7, 5, 5, st); o.rect(3, 3, 5, 5, lt); o.rect(7, 4, 5, 2, INK); o.line(7, -1, 2, -5, BLUE, 2); o.line(2, -5, -2, -2, BLUE, 2)
+    o.line(-14, 18, 44, 11, "#7a4a28", 2); o.poly([(44, 9), (50, 11), (44, 14)], lt)
+    o.poly([(8, 12), (17, 12), (17, 19), (12, 24), (8, 19)], BLUE); o.rect(12, 13, 1, 9, GOLD); o.rect(9, 16, 8, 1, GOLD)
+    p.paste(flipped(t, 60) if flip else t, x - 60, y - 40, INK)
+
+
+def doodle_snail(p, x, y, flip=False):
+    t = Pic(999, 999); o = Off(t, 60, 40)
+    o.poly([(-20, 25), (30, 25), (36, 30), (-22, 30)], "#b89a62"); o.poly([(-22, 30), (-23, 14), (-16, 12), (-12, 26)], "#cfb27a")
+    o.rect(-20, 29, 54, 1, "#8a6c3e")
+    o.line(-21, 13, -26, 4, "#cfb27a"); o.line(-17, 12, -17, 3, "#cfb27a"); o.disc(-26, 3, 1, INK); o.disc(-17, 2, 1, INK)
+    o.dot(-20, 19, INK); o.line(-22, 23, -19, 22, INK)
+    for r, c in ((15, "#a84a2c"), (12, "#dc8a3c"), (9, "#a84a2c"), (6, "#dc8a3c"), (3, "#a84a2c")):
+        o.disc(9 + (15 - r) * .25, 12 + (15 - r) * .2, r, c)
+    p.paste(flipped(t, 60) if flip else t, x - 60, y - 40, INK)
+
+
 def manuscript():
     p = Pic(W, H); parchment(p, 2)
     # vine border along the top and right, with leaves, berries and gold dots
@@ -250,23 +279,7 @@ def manuscript():
     for x in range(12, 308):
         y = round(108 + 1.2 * math.sin(x * .07)); p.dot(x, y, GREEN); p.dot(x, y + 1, INK)
         if x % 13 == 0: p.line(x, y, x - 1, y - 3, GREEN); p.line(x, y, x + 2, y - 2, GREEN)
-    t = Pic(999, 999); o = Off(t, 60, 40)
-    st, lt, dk = "#8e97a4", "#dfe4e8", "#565f70"
-    o.poly([(2, 10), (12, 10), (13, 22), (1, 22)], RED); o.rect(6, 10, 2, 12, GOLD)
-    o.poly([(1, 22), (6, 22), (3, 32), (-1, 32)], st); o.poly([(8, 22), (13, 22), (15, 32), (11, 32)], lt)
-    o.rect(-1, 32, 6, 2, dk); o.rect(11, 32, 6, 2, dk)
-    o.disc(7, 5, 5, st); o.rect(3, 3, 5, 5, lt); o.rect(7, 4, 5, 2, INK); o.line(7, -1, 2, -5, BLUE, 2); o.line(2, -5, -2, -2, BLUE, 2)
-    o.line(-14, 18, 44, 11, "#7a4a28", 2); o.poly([(44, 9), (50, 11), (44, 14)], lt)
-    o.poly([(8, 12), (17, 12), (17, 19), (12, 24), (8, 19)], BLUE); o.rect(12, 13, 1, 9, GOLD); o.rect(9, 16, 8, 1, GOLD)
-    p.paste(t, 106 - 60, 74 - 40, INK)
-    t = Pic(999, 999); o = Off(t, 60, 40)
-    o.poly([(-20, 25), (30, 25), (36, 30), (-22, 30)], "#b89a62"); o.poly([(-22, 30), (-23, 14), (-16, 12), (-12, 26)], "#cfb27a")
-    o.rect(-20, 29, 54, 1, "#8a6c3e")
-    o.line(-21, 13, -26, 4, "#cfb27a"); o.line(-17, 12, -17, 3, "#cfb27a"); o.disc(-26, 3, 1, INK); o.disc(-17, 2, 1, INK)
-    o.dot(-20, 19, INK); o.line(-22, 23, -19, 22, INK)
-    for r, c in ((15, "#a84a2c"), (12, "#dc8a3c"), (9, "#a84a2c"), (6, "#dc8a3c"), (3, "#a84a2c")):
-        o.disc(9 + (15 - r) * .25, 12 + (15 - r) * .2, r, c)
-    p.paste(t, 212 - 60, 77 - 40, INK)
+    doodle_knight(p, 106, 74); doodle_snail(p, 212, 77)
     p.small(14, 78, "SHOW ME", RED); p.small(14, 87, "THY SOURCE", RED)
     return p
 
