@@ -4,7 +4,7 @@
 
 I build LLM systems end to end, then test whether they actually work.
 
-Right now I'm an **AI Research Engineer at Humanitarians AI**, a nonprofit research fellowship, working on hallucination checks for RAG systems: does the source really support what the model just said? I finished my MS in Information Systems at Northeastern in May 2026.
+Right now I'm an **AI Research Engineer at Humanitarians AI** (nonprofit research fellowship), working on hallucination checks for RAG systems: does the source really support what the model just said? I finished my MS in Information Systems at Northeastern in May 2026.
 
 **Open to ML, GenAI, Applied AI and backend engineering roles.** Boston, remote, or happy to relocate within the US.
 
@@ -15,20 +15,20 @@ Right now I'm an **AI Research Engineer at Humanitarians AI**, a nonprofit resea
   <a href="https://substack.com/@nilayraut"><img src="assets/btn-substack.svg" height="34" alt="Substack"></a>
 </p>
 
-## <img src="assets/icon-trophy.svg" height="28" align="absmiddle" alt=""> Main quests
+## <img src="assets/icon-trophy.svg" height="28" align="absmiddle" alt=""> Main quests: featured projects
 
 <table>
   <tr>
-    <td width="130" align="center"><img src="assets/ghost.svg" width="104" alt="Pixel ghost"></td>
+    <td width="90" align="center"><img src="assets/ghost.svg" width="80" alt="Pixel ghost"></td>
     <td>
       <h3>Hallucination verification research</h3>
       <p>In the RAGTruth benchmark, <b>74% of "Subtle Baseless Info" spans (1,861 of 2,527)</b> are labeled true but unsupported by the source. So an answer can be right and still count as a hallucination. I'm studying what that means for the tools that check RAG answers.</p>
-      <p><sub>Python · RAGTruth · WiCE</sub></p>
+      <p><sub>Python · RAGTruth</sub></p>
       <p><a href="https://github.com/NilayRaut/humanitarians-fellowship">Code and notes</a></p>
     </td>
   </tr>
   <tr>
-    <td width="130" align="center"><img src="assets/pill.svg" width="104" alt="Pixel pill"></td>
+    <td width="90" align="center"><img src="assets/pill.svg" width="80" alt="Pixel pill"></td>
     <td>
       <h3>FDA Drug Regulatory Copilot</h3>
       <p>Two research agents work in parallel on live openFDA and ClinicalTrials.gov data, then an independent critic tries to prove them wrong. <b>Confidence scores are computed from the evidence, never written by the LLM.</b> If no record exists, it says so.</p>
@@ -37,7 +37,7 @@ Right now I'm an **AI Research Engineer at Humanitarians AI**, a nonprofit resea
     </td>
   </tr>
   <tr>
-    <td width="130" align="center"><img src="assets/shield.svg" width="104" alt="Pixel shield with one path splitting into three"></td>
+    <td width="90" align="center"><img src="assets/shield.svg" width="80" alt="Pixel shield with one path splitting into three"></td>
     <td>
       <h3>Aegis LLM Gateway</h3>
       <p>Sends each prompt to the cheapest model that can handle it, with a semantic cache and a safety gate in front. <b>40–60% cheaper than sending everything to GPT-4o</b> on a 50-request synthetic workload. I also tested its hallucination check on held-out data, found it only catches made-up premises, and documented that limit.</p>
@@ -47,7 +47,7 @@ Right now I'm an **AI Research Engineer at Humanitarians AI**, a nonprofit resea
   </tr>
 </table>
 
-## <img src="assets/icon-scroll.svg" height="28" align="absmiddle" alt=""> Side quests
+## <img src="assets/icon-scroll.svg" height="28" align="absmiddle" alt=""> Side quests: more projects
 
 | Project | Result | Stack |
 |---|---|---|
@@ -58,7 +58,7 @@ Right now I'm an **AI Research Engineer at Humanitarians AI**, a nonprofit resea
 | [RAG Financial Assistant](https://github.com/NilayRaut/financial_content_assistant) | 90% answer accuracy; +40% retrieval relevance from better chunking | LangChain, FAISS |
 | [FinBERT Sentiment](https://github.com/NilayRaut/finbert-sentiment-optimization) | 97.4% accuracy on Financial PhraseBank | Hugging Face, Gradio |
 
-## <img src="assets/icon-chest.svg" height="28" align="absmiddle" alt=""> Inventory
+## <img src="assets/icon-chest.svg" height="28" align="absmiddle" alt=""> Inventory: tech stack
 
 - **LLMs and agents:** LangGraph, LangChain, RAG, FAISS, LLM evaluation, W&B Weave
 - **Training:** PyTorch, Hugging Face (Transformers, TRL, PEFT), LoRA, DPO, DDP/FSDP, SLURM, Dask
