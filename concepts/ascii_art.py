@@ -4,6 +4,7 @@ import re
 import sys
 from html import escape
 from pathlib import Path
+from ascii_name import NAME
 
 OUT = Path(sys.argv[1])
 CSS = ("@keyframes f{50%{opacity:.35}}@keyframes b{50%{opacity:0}}.f{animation:f 1.6s steps(4) infinite}.g{animation:f 2.3s steps(4) -1s infinite}"
@@ -53,16 +54,6 @@ class Grid:
         path.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" width="{W:.0f}" height="{H:.0f}" role="img"><title>{alt}</title>'
                         f'<style>{CSS}text{{font:700 {fs}px ui-monospace,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace}}</style>'
                         f'<rect width="100%" height="100%" fill="{bg}"/>{"".join(out)}</svg>')
-
-
-NAME = r"""
- _   _ _ _               ____             _
-| \ | (_) | __ _ _   _  |  _ \ __ _ _   _| |_
-|  \| | | |/ _` | | | | | |_) / _` | | | | __|
-| |\  | | | (_| | |_| | |  _ < (_| | |_| | |_
-|_| \_|_|_|\__,_|\__, | |_| \_\__,_|\__,_|\__|
-                 |___/
-""".strip("\n").split("\n")
 
 
 def lettering(g, x, y):
