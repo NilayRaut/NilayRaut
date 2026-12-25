@@ -71,12 +71,12 @@ def donut():
     rows = [("Role", "AI Research Engineer, Humanitarians AI"), ("Degree", "MS Information Systems, Northeastern"), ("Focus", "RAG, hallucination checks, agents"), None,
             ("Aegis", "LLM gateway, 5 model tiers"), ("FDA", "agents + critic on live FDA data"), ("Research", "is the claim really in the source?"), None,
             ("Build", "Python, FastAPI, LangGraph, React"), ("Train", "PyTorch, LoRA, DPO, SLURM"), ("Models", "6 models, 3 datasets on Hugging Face"), ("Cert", "Azure AI Apps and Agents (AI-103)"), None,
-            ("Open to", "ML, GenAI, Applied AI, backend"), ("Mail", "nilayr.raut@gmail.com")]
+            ("Writes", "substack.com/@nilayraut"), ("Mail", "nilayr.raut@gmail.com")]
     for i, r in enumerate(rows):
         if r: b.put(x, 4 + i, r[0], "#ffc878"); b.put(x + 9, 4 + i, r[1], W if i < 13 else "#7af0c0")
     for i, c in enumerate(cols): b.put(x + i * 4, 21, "####", c); b.put(x + i * 4, 22, "####", c)
-    b.put(x, 25, "$", "#7af0c0"); b.put(x + 2, 25, "./hire_me --start now", W)
-    cur = Sheet().put(x + 24, 25, "_", W)
+    b.put(x, 25, "$", "#7af0c0"); b.put(x + 2, 25, "cat motto.txt", W); b.put(x, 26, "Build it. Then try to prove it wrong.", "#ffc878")
+    cur = Sheet().put(x + 38, 26, "_", W)
     save("17-donut", "A spinning ASCII donut beside a terminal profile card for Nilay Raut", 100, 28, b, frames, 4.5,
          f'<g class="c">{cur.draw()}</g>', "@keyframes c{50%{opacity:0}}.c{animation:c 1.1s steps(1) infinite}")
 
