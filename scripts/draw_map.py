@@ -10,7 +10,7 @@ import random
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
-W, H = 344, 184
+W, H = 380, 190
 INK, PAPER, LIGHT, SHADE = "#3b2417", "#ecd8a6", "#f7ebc8", "#d3b57c"
 RED, DRED, BLUE, DBLUE, GREEN, DGREEN, GOLD = "#b5342a", "#7d1f1d", "#3c6e9e", "#244868", "#5c8444", "#36562c", "#dca437"
 STONE, DSTONE, WOOD, DWOOD, SEA = "#d9cfb8", "#a2917a", "#a06a3c", "#6b4226", "#b4ccb8"
@@ -87,7 +87,7 @@ def words(p, x, y, s, c, halo=None, middle=True):
 # Blackletter: strokes traced with a slanted pen nib, as a scribe's quill would. (strokes, advance)
 QUILL = {
     "N": ([[(1, 19), (4, 22), (4, 2), (1, -1)], [(4, 21), (13, 3)], [(13, 22), (13, 0)], [(13, 22), (16, 20)]], 21),
-    "i": ([[(-1, 12), (1, 14), (1, 1), (3, 0)], [(1, 19), (2, 20)]], 8), "l": ([[(-1, 20), (1, 22), (1, 1), (3, 0)]], 8),
+    "i": ([[(-1, 12), (1, 14), (1, 1), (3, 0)], [(0, 20), (1, 19)]], 8), "l": ([[(-1, 20), (1, 22), (1, 1), (3, 0)]], 8),
     "a": ([[(0, 12), (3, 14), (8, 13), (8, 1), (10, 0)], [(8, 8), (3, 8), (0, 6), (0, 2), (3, 0), (8, 3)]], 15),
     "y": ([[(-1, 12), (1, 14), (1, 2), (4, 0), (8, 3)], [(8, 14), (8, -1), (5, -5), (0, -6)]], 14),
     "R": ([[(1, 19), (4, 22), (4, 2), (1, -1)], [(4, 21), (9, 22), (13, 19), (13, 14), (9, 11), (5, 11)], [(8, 11), (13, 2), (16, 0)]], 21),
@@ -158,11 +158,11 @@ def apothecary():
     return p
 
 
-def marsh():
+def marsh(trees=((-25, 30, 1), (27, 34, -1))):
     p = Pic()
     p.disc(0, -4, 33, "#466a5c", 9); p.disc(0, -5, 30, "#2c4c48", 7); p.disc(3, -5, 24, "#1f3a3c", 5)
     for x, y, n in ((-24, -2, 8), (12, -1, 9), (-6, 1, 7), (18, -6, 6), (-20, -8, 5)): p.rect(x, y, n, 1, "#7ea08a")
-    for x, h, s in ((-25, 30, 1), (27, 34, -1)):                        # dead trees
+    for x, h, s in trees:                        # dead trees
         p.line(x, -4, x, -h, "#4a3628", 2); p.line(x, -h + 8, x + 8 * s, -h - 1, "#4a3628"); p.line(x + 8 * s, -h - 1, x + 11 * s, -h, "#4a3628"); p.line(x, -h + 14, x - 6 * s, -h + 6, "#4a3628"); p.line(x + 4 * s, -h + 4, x + 4 * s, -h - 3, "#4a3628"); p.line(x, -h, x - 3 * s, -h - 5, "#4a3628")
     for x in (-32, -15, 16, 32):
         for i in (-2, 0, 2): p.line(x + i, 1, x + i * 1.5, -7 - (x + i) % 3, DGREEN)
@@ -185,7 +185,7 @@ def seeker():
     p = Pic()
     p.poly([(-3, -13), (3, -13), (6, -1), (-6, -1)], RED); p.poly([(-3, -13), (-1, -13), (-2, -1), (-6, -1)], DRED); p.rect(-4, -1, 3, 2, INK); p.rect(2, -1, 3, 2, INK)
     p.rect(-3, -18, 7, 6, "#d9a070"); p.rect(2, -16, 1, 2, INK); p.rect(-6, -20, 13, 2, DWOOD); p.poly([(-3, -20), (-2, -24), (3, -24), (4, -20)], WOOD); p.rect(-3, -21, 8, 1, GOLD)
-    p.line(3, -10, 9, -14, RED, 2); p.rect(10, -15, 1, 4, INK); p.rect(8, -11, 5, 6, INK); p.rect(9, -10, 3, 4, "#ffd66e"); p.dot(10, -8, "#ffffff")
+    p.line(3, -10, 9, -14, RED, 2); p.rect(11, -15, 1, 3, INK); p.rect(8, -12, 7, 8, INK); p.rect(9, -11, 5, 6, "#ffc84a"); p.rect(10, -10, 3, 4, "#fff6c8")
     return p
 
 
@@ -238,62 +238,66 @@ def the_map():
         for y in range(cy - rr, cy + rr):
             for x in range(cx - rr * 2, cx + rr * 2):
                 if p.get((x, y)) == PAPER and math.hypot((x - cx) / 2, y - cy) < rr * (.75 + .2 * f(math.atan2(y - cy, x - cx) * 14)): p.dot(x, y, "#e8d19b")
-    n = noise(9); shore = lambda x: 158 + 3.2 * n(x * .8) + 3 * math.sin(x * .021 + .5)
+    n = noise(9); shore = lambda x: 163 + 3.2 * n(x * .8) + 3 * math.sin(x * .021 + .5)
     for x in range(W):                                                    # sea with echo lines along the coast
         s = round(shore(x))
         for y in range(s, H):
             if (x, y) in sheet and p[x, y] in (PAPER, "#e8d19b", "#dfc48a"):
                 p.dot(x, y, INK if y == s else "#7fa393" if y - s in (3, 7) and (x // 9 + y) % 5 else SEA)
-    river = curve([(178, 86), (170, 94), (176, 104), (166, 118), (171, 134), (163, 148), (166, 162)])
+    river = curve([(188, 72), (184, 92), (190, 104), (180, 118), (185, 134), (177, 148), (180, 166)])
     for i, (x, y) in enumerate(river):
-        w = 3 + i // 40; p.rect(x - 1, y, w + 2, 1, INK)
-    for i, (x, y) in enumerate(river): p.rect(x, y, 3 + i // 40, 1, "#6fa0b4")
-    for x, y, h in sorted(((26, 76, 17), (44, 72, 19), (62, 74, 18), (20, 86, 15), (40, 84, 18), (166, 84, 13), (182, 81, 14), (200, 84, 16), (214, 88, 13), (314, 62, 17), (296, 58, 14), (328, 72, 13)), key=lambda m: m[1]):
+        w = 3 + i // 40; p.rect(x - 1, y, w + 2, 2, INK)
+    for i, (x, y) in enumerate(river): p.rect(x, y, 3 + i // 40, 2, "#6fa0b4")
+    for x, y, h in sorted(((26, 76, 15), (43, 72, 20), (62, 75, 16), (81, 79, 13), (34, 85, 13), (174, 82, 13), (190, 80, 15), (207, 84, 13), (322, 60, 15), (338, 64, 19), (354, 70, 14)), key=lambda m: m[1]):
         mountain(p, x, y, h, x * 7 + y)
-    for x, y in sorted([(145, 139), (151, 137), (156, 141), (147, 145), (153, 147), (142, 149), (158, 150), (149, 152)] + [(100, 146), (106, 148), (112, 146), (97, 152), (103, 153), (109, 153), (116, 151)] + [(14, 118), (17, 126), (13, 134)], key=lambda q: q[1]):
+    for x, y in sorted([(161, 144), (167, 142), (171, 146), (160, 151), (166, 152), (172, 152)] + [(114, 148), (120, 146), (110, 153), (116, 155), (122, 154), (127, 151)] + [(98, 100), (103, 104), (94, 106)], key=lambda q: q[1]):
         tree(p, x, y, (x + y) % 2)
 
     # name on a ribbon
     for s in (-1, 1):
         cx = W // 2; p.poly([(cx + s * 84, 17), (cx + s * 112, 17), (cx + s * 104, 28), (cx + s * 112, 39), (cx + s * 84, 39)], INK); p.poly([(cx + s * 84, 18), (cx + s * 110, 18), (cx + s * 103, 28), (cx + s * 110, 38), (cx + s * 84, 38)], DRED)
-    rib = Pic(); rib.rect(72, 8, 201, 41, LIGHT); rib.rect(72, 45, 201, 4, SHADE); p.paste(rib, outline=INK)
-    for y in (10, 46): p.rect(75, y, 195, 1, RED)
+    rib = Pic(); rib.rect(90, 8, 201, 41, LIGHT); rib.rect(90, 46, 201, 3, SHADE); p.paste(rib, outline=INK)
+    p.rect(93, 10, 195, 1, RED)
     q = quill("Nilay Raut", 1.12, 5); wd = max(x for x, _ in q); p.paste(q, (W - wd) // 2, 38)
-    plate = Pic(); plate.rect(104, 51, 137, 12, RED); plate.rect(104, 61, 137, 2, DRED); p.paste(plate, outline=INK); words(p, W // 2, 53, "AI RESEARCH ENGINEER", "#fff3d2")
+    plate = Pic(); plate.rect(122, 51, 137, 12, RED); plate.rect(122, 61, 137, 2, DRED); p.paste(plate, outline=INK); words(p, W // 2, 53, "AI RESEARCH ENGINEER", "#fff3d2")
 
     # places, then their labels
-    spots = {"uni": (50, 134), "aegis": (124, 121), "fda": (214, 138), "marsh": (290, 118)}
-    road = curve([(80, 133), (88, 127), (100, 124), (124, 124), (146, 124), (168, 128), (188, 136), (212, 141), (234, 142), (246, 130), (254, 124)])
+    spots = {"uni": (54, 134), "aegis": (136, 121), "fda": (228, 139), "marsh": (326, 120)}
+    road = curve([(54, 137), (76, 138), (90, 130), (106, 125), (136, 124), (164, 126), (182, 127), (196, 128), (208, 137), (228, 143), (252, 143), (268, 136), (284, 129)])
     wash = Pic()
     for x, y in road: wash.rect(x - 1, y - 1, 4, 4, "#e3c58c")
     for (x, y), c in wash.items():
         if p.get((x, y)) not in (INK, None, "#6fa0b4"): p.dot(x, y, c)
-    br = Pic(); br.rect(160, 125, 17, 6, WOOD); [br.rect(x, 125, 1, 6, DWOOD) for x in range(162, 177, 3)]; br.rect(159, 124, 19, 1, DWOOD); br.rect(159, 131, 19, 1, DWOOD); p.paste(br, outline=INK)
-    for art, key in ((university(), "uni"), (castle(), "aegis"), (apothecary(), "fda"), (marsh(), "marsh")): p.paste(art, *spots[key], outline=INK)
-    words(p, 50, 139, "NORTHEASTERN", INK, PAPER); words(p, 121, 130, "AEGIS", INK, PAPER); words(p, 214, 145, "FDA COPILOT", INK, PAPER)
-    words(p, 291, 129, "HALLUCINATION", INK, PAPER); words(p, 291, 138, "RESEARCH", INK, PAPER)
+    br = Pic(); br.rect(174, 124, 18, 8, WOOD); [br.rect(x, 124, 1, 8, DWOOD) for x in range(176, 192, 3)]; br.rect(173, 123, 20, 1, DWOOD); br.rect(173, 132, 20, 1, DWOOD); p.paste(br, outline=INK)
+    for art, key in ((university(), "uni"), (castle(), "aegis"), (apothecary(), "fda"), (marsh([(27, 34, -1)]), "marsh")): p.paste(art, *spots[key], outline=INK)
+    words(p, 56, 143, "NORTHEASTERN", INK, PAPER); words(p, 136, 130, "AEGIS", INK, PAPER); words(p, 228, 148, "FDA COPILOT", INK, PAPER)
+    words(p, 322, 133, "HALLUCINATION", INK, PAPER); words(p, 322, 142, "RESEARCH", INK, PAPER)
 
     # sea serpent and compass
-    for cx, rr in ((272, 9), (291, 7), (306, 5)):
+    q = Pic(); wl = 178                                                   # waterline
+    for cx, rr in ((301, 9), (321, 7), (337, 5)):
         for y in range(rr + 1):
-            for x in range(-rr - 1, rr + 2):
-                d = math.hypot(x, y * .95)
-                if rr - 3.6 < d <= rr + .6: p.dot(cx + x, 171 - y, INK if d > rr - .4 or d < rr - 2.8 else GREEN if x < 1 else DGREEN)
-        p.rect(cx - rr - 3, 172, 2 * rr + 7, 1, LIGHT)
-    s = Pic(); s.line(254, 171, 252, 160, GREEN, 4); s.poly([(243, 157), (249, 153), (257, 154), (256, 161), (244, 162)], GREEN); s.rect(255, 157, 1, 13, DGREEN); s.poly([(251, 154), (254, 149), (257, 155)], DGREEN); p.paste(s, outline=INK)
-    p.rect(247, 156, 2, 2, LIGHT); p.dot(247, 157, INK); p.line(242, 162, 238, 164, RED); p.rect(249, 172, 11, 1, LIGHT)
-    words(p, 170, 168, "HERE BE UNSOURCED CLAIMS", "#2f5650")
+            for x in range(-rr, rr + 1):
+                if rr - 5 < math.hypot(x, y) <= rr + .3: q.dot(cx + x, wl - y, "#8cb468" if math.hypot(x, y) < rr - 3 else GREEN if x < rr * .4 else DGREEN)
+        q.poly([(cx - 2, wl - rr), (cx, wl - rr - 3), (cx + 2, wl - rr)], DGREEN)
+    q.poly([(345, wl), (350, wl - 7), (354, wl - 4), (349, wl)], DGREEN)
+    q.poly([(277, wl), (276, wl - 9), (274, wl - 14), (281, wl - 15), (285, wl - 8), (285, wl)], GREEN); q.poly([(282, wl - 12), (285, wl - 8), (285, wl), (283, wl)], DGREEN); q.line(278, wl - 8, 279, wl, "#8cb468")
+    q.poly([(264, wl - 15), (270, wl - 20), (280, wl - 20), (283, wl - 15), (279, wl - 11), (265, wl - 11)], GREEN); q.line(265, wl - 12, 276, wl - 12, "#8cb468"); q.poly([(276, wl - 20), (281, wl - 25), (283, wl - 16)], DGREEN)
+    p.paste(q, outline=INK); p.rect(271, wl - 18, 3, 3, LIGHT); p.rect(271, wl - 17, 1, 2, INK); p.line(263, wl - 13, 258, wl - 11, RED); p.dot(258, wl - 13, RED)
+    for a, n in ((274, 15), (290, 9), (305, 7), (313, 5), (324, 5), (331, 3), (338, 5), (344, 8)): p.rect(a, wl + 1, n, 1, "#7fa393")
+    words(p, 160, 173, "HERE BE UNSOURCED CLAIMS", "#17383a", SEA)
     cx, cy = 34, 32
     p.disc(cx, cy, 11, INK); p.disc(cx, cy, 10, LIGHT); p.disc(cx, cy, 7, SHADE); p.disc(cx, cy, 6, LIGHT)
+    words(p, cx, cy - 21, "N", INK)
     for a, bb, c in ((0, 11, INK), (-11, 0, INK), (11, 0, INK), (0, -12, RED)): p.poly([(cx + a, cy + bb), (cx + (2 if bb else 0), cy + (2 if a else 0)), (cx - (2 if bb else 0), cy - (2 if a else 0))], c)
 
     # moving parts: the route inks itself in, the ghost drifts
     legs = [Pic() for _ in range(20)]
     for i, (x, y) in enumerate(road):
         if i % 7 < 4 and not (p.get((round(x), round(y))) == INK and y < 118): legs[min(19, i * 20 // len(road))].rect(x, y, 2, 2, RED)
-    g = Pic(); g.paste(ghost(), 291, 113, INK)
-    me = Pic(); me.paste(seeker(), 256, 125, INK)
-    say = Pic(); box = Pic(); box.rect(221, 77, 52, 13, "#fffaf0"); box.poly([(255, 90), (261, 90), (258, 95)], "#fffaf0"); say.paste(box, outline=INK); words(say, 247, 80, "SOURCE?", RED)
+    g = Pic(); g.paste(ghost(), 326, 115, INK)
+    me = Pic(); me.paste(seeker(), 286, 129, INK)
+    say = Pic(); box = Pic(); box.rect(260, 82, 52, 13, "#fffaf0"); box.poly([(284, 95), (290, 95), (287, 100)], "#fffaf0"); say.paste(box, outline=INK); words(say, 286, 85, "SOURCE?", RED)
     css = ("@keyframes ink{from{opacity:0}}.r{animation:ink .25s steps(2) backwards}@keyframes drift{50%{transform:translateY(-4px)}}.g{animation:drift 3.6s steps(4) infinite}"
            "@media(prefers-reduced-motion:reduce){.r,.g{animation:none}}")
     body = p.paths() + "".join(f'<g class="r" style="animation-delay:{.4 + i * .16:.2f}s">{q.paths()}</g>' for i, q in enumerate(legs))
