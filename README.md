@@ -4,7 +4,7 @@
 
 I'm an AI Research Engineer at Humanitarians AI (nonprofit research fellowship), working on one question: when an AI answers from a document, does the document really support what it said?
 
-The map is how I got here. Aegis began as my capstone at Northeastern, where I finished my MS in Information Systems in May 2026. Its hallucination check caught made-up premises but missed ordinary errors, and that gap is what I research now.
+The map shows my path so far, in order. I finished my MS in Information Systems at Northeastern in May 2026, where I built Aegis as my capstone. FDA Copilot came next as its own project, and the hallucination research is my current fellowship work.
 
 [LinkedIn](https://linkedin.com/in/nilayraut) · [Hugging Face](https://huggingface.co/NilayR) · [Substack](https://substack.com/@nilayraut) · [nilayr.raut@gmail.com](mailto:nilayr.raut@gmail.com)
 
@@ -31,7 +31,7 @@ The map is how I got here. Aegis began as my capstone at Northeastern, where I f
     <td width="120" align="center"><a href="https://github.com/NilayRaut/humanitarians-fellowship"><img src="assets/research.svg" width="110" alt="Haunted marsh: hallucination research"></a></td>
     <td>
       <h3><a href="https://github.com/NilayRaut/humanitarians-fellowship">Hallucination research</a></h3>
-      <p>In the RAGTruth benchmark, <b>74% of "Subtle Baseless Info" spans (1,861 of 2,527)</b> are labeled true but unsupported by the source. So an answer can be right and still count as a hallucination. I'm studying what that means for the tools that check RAG answers.</p>
+      <p>My fellowship work at Humanitarians AI. In the RAGTruth benchmark, <b>74% of "Subtle Baseless Info" spans (1,861 of 2,527)</b> are labeled true but unsupported by the source. So an answer can be right and still count as a hallucination. I'm studying what that means for the tools that check RAG answers.</p>
       <p>Python, RAGTruth</p>
     </td>
   </tr>
